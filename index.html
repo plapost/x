@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '938477018738809');
+fbq('track', 'PageView');
+</script>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=938477018738809&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Официальный онлайн покер-рум</title>
+
+<meta name="description"
+content="Закрытая платформа для игроков, которые ценят стратегию, интеллект и высокий уровень игры." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#070503;
+--bg-deep:#0d0905;
+--bg2:#15100b;
+--card:rgba(18,12,8,0.78);
+--stroke:rgba(212,168,91,0.20);
+--stroke-soft:rgba(255,255,255,0.08);
+--text:#f7f3ec;
+--muted:#cbbba3;
+--gold:#e3bb72;
+--gold-soft:#b98b45;
+--gold-deep:#8b632a;
+--accent:rgba(227,187,114,0.14);
+--shadow:0 30px 80px rgba(0,0,0,0.58);
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Inter,Arial,sans-serif;
+color:var(--text);
+background:
+linear-gradient(rgba(8,5,3,0.78), rgba(8,5,3,0.9)),
+radial-gradient(circle at top left, rgba(227,187,114,0.10), transparent 24%),
+radial-gradient(circle at bottom right, rgba(120,74,26,0.22), transparent 28%),
+linear-gradient(135deg, var(--bg) 0%, var(--bg-deep) 50%, var(--bg2) 100%);
+min-height:100vh;
+overflow-x:hidden;
+position:relative;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+opacity:.09;
+background-image:
+repeating-linear-gradient(
+115deg,
+rgba(255,145,0,0.08) 0px,
+rgba(255,145,0,0.08) 2px,
+transparent 2px,
+transparent 34px,
+rgba(0,0,0,0.14) 34px,
+rgba(0,0,0,0.14) 36px,
+transparent 36px,
+transparent 70px
+);
+mix-blend-mode:screen;
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background:
+radial-gradient(circle at 15% 15%, rgba(255,180,65,0.10), transparent 18%),
+radial-gradient(circle at 85% 80%, rgba(255,140,40,0.09), transparent 18%);
+filter:blur(70px);
+opacity:.8;
+}
+
+.wrapper{
+position:relative;
+z-index:2;
+width:100%;
+max-width:1280px;
+margin:0 auto;
+padding:28px 20px 48px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+padding:8px 2px 24px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.brand-mark{
+width:52px;
+height:52px;
+border-radius:16px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+background:linear-gradient(145deg, rgba(227,187,114,0.18), rgba(120,70,20,0.20));
+border:1px solid rgba(227,187,114,0.24);
+box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 24px rgba(0,0,0,0.28);
+}
+
+.brand-text{
+display:flex;
+flex-direction:column;
+}
+
+.brand-text strong{
+font-family:"Cormorant Garamond", serif;
+font-size:28px;
+line-height:1;
+letter-spacing:.03em;
+color:#f5deae;
+font-weight:700;
+}
+
+.brand-text span{
+color:var(--muted);
+font-size:13px;
+letter-spacing:.10em;
+text-transform:uppercase;
+margin-top:4px;
+}
+
+.nav-cta{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:12px 18px;
+border-radius:999px;
+border:1px solid rgba(227,187,114,0.22);
+background:rgba(255,255,255,0.03);
+color:var(--text);
+text-decoration:none;
+font-weight:600;
+font-size:14px;
+transition:.25s ease;
+backdrop-filter:blur(10px);
+}
+
+.nav-cta:hover{
+transform:translateY(-2px);
+border-color:rgba(227,187,114,0.42);
+box-shadow:0 14px 36px rgba(0,0,0,0.28);
+}
+
+.hero{
+position:relative;
+display:grid;
+grid-template-columns:1.08fr .92fr;
+gap:24px;
+align-items:stretch;
+}
+
+.hero-card{
+position:relative;
+overflow:hidden;
+border:1px solid var(--stroke);
+background:
+linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+linear-gradient(135deg, rgba(28,18,10,0.92), rgba(10,8,6,0.92));
+backdrop-filter:blur(20px);
+border-radius:34px;
+box-shadow:var(--shadow);
+padding:52px 42px;
+min-height:700px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.hero-card::before{
+content:"";
+position:absolute;
+inset:-1px;
+border-radius:34px;
+padding:1px;
+background:linear-gradient(135deg, rgba(227,187,114,0.34), rgba(255,255,255,0.03), rgba(227,187,114,0.18));
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite:xor;
+mask-composite:exclude;
+pointer-events:none;
+}
+
+.hero-card::after{
+content:"";
+position:absolute;
+top:-20%;
+right:-10%;
+width:320px;
+height:320px;
+border-radius:50%;
+background:radial-gradient(circle, rgba(227,187,114,0.14), transparent 65%);
+filter:blur(20px);
+pointer-events:none;
+}
+
+.label{
+display:inline-flex;
+align-items:center;
+gap:10px;
+align-self:flex-start;
+padding:11px 18px;
+border-radius:999px;
+border:1px solid rgba(227,187,114,0.22);
+background:rgba(255,255,255,0.04);
+color:#f0d6a0;
+font-size:12px;
+font-weight:700;
+letter-spacing:0.16em;
+text-transform:uppercase;
+margin-bottom:24px;
+}
+
+.label::before{
+content:"";
+width:8px;
+height:8px;
+border-radius:50%;
+background:linear-gradient(135deg, #f8dfaa, #b98036);
+box-shadow:0 0 16px rgba(227,187,114,0.55);
+}
+
+h1{
+font-family:"Cormorant Garamond", serif;
+font-size:clamp(46px, 7vw, 86px);
+line-height:0.92;
+letter-spacing:-0.03em;
+font-weight:700;
+margin-bottom:24px;
+max-width:760px;
+text-wrap:balance;
+}
+
+.subtitle{
+max-width:680px;
+margin:0 0 28px;
+color:var(--muted);
+font-size:18px;
+line-height:1.8;
+}
+
+.meta{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:28px;
+}
+
+.meta span{
+padding:11px 16px;
+border-radius:999px;
+background:var(--accent);
+border:1px solid rgba(227,187,114,0.16);
+color:var(--text);
+font-size:14px;
+font-weight:500;
+backdrop-filter:blur(10px);
+}
+
+.offer-box{
+margin:0 0 28px;
+padding:22px 22px 20px;
+border-radius:24px;
+background:
+linear-gradient(180deg, rgba(227,187,114,0.10), rgba(227,187,114,0.04));
+border:1px solid rgba(227,187,114,0.20);
+box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.offer-top{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:10px;
+}
+
+.offer-badge{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:42px;
+height:42px;
+border-radius:14px;
+font-size:20px;
+background:linear-gradient(145deg, rgba(227,187,114,0.22), rgba(127,81,26,0.18));
+border:1px solid rgba(227,187,114,0.24);
+}
+
+.offer-title{
+font-size:18px;
+font-weight:700;
+color:#f6dfb2;
+}
+
+.offer-text{
+color:#e7dcc8;
+font-size:15px;
+line-height:1.75;
+}
+
+.offer-text strong{
+color:#fff2d0;
+font-weight:700;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:14px;
+align-items:center;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+min-width:240px;
+height:60px;
+padding:0 28px;
+border-radius:999px;
+text-decoration:none;
+font-weight:800;
+font-size:16px;
+letter-spacing:.01em;
+transition:0.25s ease;
+cursor:pointer;
+border:none;
+}
+
+.btn-primary{
+color:#140d06;
+background:linear-gradient(135deg,#f7e5b8 0%, #d5a255 55%, #f7d792 100%);
+box-shadow:0 18px 42px rgba(181,119,39,0.28);
+}
+
+.btn-primary:hover{
+transform:translateY(-2px);
+box-shadow:0 24px 56px rgba(181,119,39,0.35);
+}
+
+.btn-secondary{
+color:var(--text);
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(227,187,114,0.18);
+backdrop-filter:blur(12px);
+}
+
+.btn-secondary:hover{
+transform:translateY(-2px);
+border-color:rgba(227,187,114,0.38);
+box-shadow:0 16px 40px rgba(0,0,0,0.22);
+}
+
+.note{
+margin-top:16px;
+font-size:13px;
+color:#bfae8e;
+}
+
+.visual-card{
+position:relative;
+overflow:hidden;
+border-radius:34px;
+min-height:700px;
+border:1px solid var(--stroke);
+box-shadow:var(--shadow);
+background:
+linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.30)),
+url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=80') center center / cover no-repeat;
+}
+
+.visual-card::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(180deg, rgba(8,5,2,0.10) 0%, rgba(8,5,2,0.34) 55%, rgba(8,5,2,0.82) 100%),
+radial-gradient(circle at 62% 20%, rgba(255,190,94,0.24), transparent 22%),
+radial-gradient(circle at 50% 65%, rgba(255,140,40,0.10), transparent 35%);
+}
+
+.visual-card::after{
+content:"";
+position:absolute;
+inset:0;
+background:
+repeating-linear-gradient(
+120deg,
+rgba(0,0,0,0) 0px,
+rgba(0,0,0,0) 24px,
+rgba(255,163,58,0.05) 24px,
+rgba(255,163,58,0.05) 26px,
+rgba(0,0,0,0) 26px,
+rgba(0,0,0,0) 54px
+);
+mix-blend-mode:screen;
+opacity:.38;
+}
+
+.visual-overlay{
+position:absolute;
+inset:auto 22px 22px 22px;
+z-index:2;
+padding:24px 22px;
+border-radius:24px;
+background:rgba(8,6,4,0.55);
+border:1px solid rgba(227,187,114,0.14);
+backdrop-filter:blur(18px);
+}
+
+.visual-kicker{
+font-size:12px;
+letter-spacing:.18em;
+text-transform:uppercase;
+color:#efcf93;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.visual-title{
+font-family:"Cormorant Garamond", serif;
+font-size:36px;
+line-height:0.95;
+font-weight:700;
+margin-bottom:10px;
+color:#fff2d2;
+}
+
+.visual-text{
+font-size:15px;
+line-height:1.7;
+color:#d7c5a8;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:18px;
+margin-top:22px;
+}
+
+.feature{
+padding:22px 20px;
+border-radius:24px;
+background:
+linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+border:1px solid rgba(227,187,114,0.12);
+box-shadow:0 20px 50px rgba(0,0,0,0.20);
+}
+
+.feature-icon{
+font-size:24px;
+margin-bottom:14px;
+}
+
+.feature h3{
+font-size:18px;
+margin-bottom:10px;
+font-weight:700;
+color:#f4deaf;
+}
+
+.feature p{
+font-size:15px;
+line-height:1.75;
+color:var(--muted);
+}
+
+.footer{
+padding:28px 8px 0;
+text-align:center;
+color:#9e8f77;
+font-size:13px;
+}
+
+@media (max-width:1080px){
+.hero{
+grid-template-columns:1fr;
+}
+.hero-card,
+.visual-card{
+min-height:auto;
+}
+.visual-card{
+height:540px;
+}
+.features{
+grid-template-columns:1fr;
+}
+}
+
+@media (max-width:640px){
+
+.wrapper{
+padding:18px 14px 34px;
+}
+
+.topbar{
+padding-bottom:18px;
+}
+
+.brand-text strong{
+font-size:24px;
+}
+
+.nav-cta{
+display:none;
+}
+
+.hero-card,
+.visual-card{
+border-radius:26px;
+}
+
+.hero-card{
+padding:34px 22px;
+}
+
+.visual-card{
+height:440px;
+}
+
+h1{
+font-size:clamp(38px, 11vw, 58px);
+}
+
+.subtitle{
+font-size:16px;
+line-height:1.75;
+}
+
+.offer-title{
+font-size:16px;
+}
+
+.offer-text{
+font-size:14px;
+}
+
+.actions{
+flex-direction:column;
+align-items:stretch;
+}
+
+.btn{
+width:100%;
+min-width:unset;
+}
+
+.meta span{
+font-size:13px;
+}
+
+.visual-title{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<header class="topbar">
+<div class="brand">
+<div class="brand-mark">🐅</div>
+<div class="brand-text">
+<strong>Royal Poker Korea</strong>
+<span>Private Club Experience</span>
+</div>
+</div>
+
+<a href="#telegram" class="nav-cta">Получить доступ</a>
+</header>
+
+<section class="hero">
+
+<div class="hero-card">
+
+<div class="label">
+Официальный онлайн покер-рум
+</div>
+
+<h1>
+Закрытая платформа для ценителей покера
+</h1>
+
+<p class="subtitle">
+Премиальная атмосфера, честная игра и международное комьюнити для тех,
+кто ценит стратегию, интеллект и высокий уровень игры.
+</p>
+
+<div class="meta">
+<span>Texas Hold’em</span>
+<span>Omaha</span>
+<span>Онлайн турниры</span>
+<span>Приватный доступ</span>
+</div>
+
+<div class="offer-box">
+<div class="offer-top">
+<div class="offer-badge">🎁</div>
+<div class="offer-title">Бонус для новых участников</div>
+</div>
+<p class="offer-text">
+Хочешь получить <strong>стартовый бонус</strong>? Напиши нам в Telegram и узнай,
+какой бонус доступен для новых игроков прямо сейчас.
+</p>
+</div>
+
+<div class="actions" id="telegram">
+<a id="telegramBtn"
+class="btn btn-primary"
+href="https://t.me/+0md-YEgbdPkzOTEy"
+target="_blank"
+rel="noopener noreferrer">
+Перейти в Telegram
+</a>
+
+<a class="btn btn-secondary"
+href="https://t.me/+0md-YEgbdPkzOTEy"
+target="_blank"
+rel="noopener noreferrer">
+Написать для получения бонуса
+</a>
+</div>
+
+<p class="note">
+Приватный доступ, актуальные условия и информация о бонусе — в Telegram.
+</p>
+
+</div>
+
+<div class="visual-card">
+<div class="visual-overlay">
+<div class="visual-kicker">Tiger Luxury Style</div>
+<div class="visual-title">Игра для тех, кто ценит уровень</div>
+<div class="visual-text">
+Стиль private club, атмосфера статуса и акцент на сильной игре — без визуального шума,
+дешёвого глянца и перегруженного дизайна.
+</div>
+</div>
+</div>
+
+</section>
+
+<section class="features">
+<div class="feature">
+<div class="feature-icon">♠️</div>
+<h3>Честная игровая среда</h3>
+<p>
+Платформа для игроков, которые ценят дисциплину, стратегию и высокий уровень покерной культуры.
+</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🏆</div>
+<h3>Премиальная атмосфера</h3>
+<p>
+Сдержанная luxury-эстетика, приватный доступ и фокус на качестве опыта, а не на визуальном шуме.
+</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">💬</div>
+<h3>Быстрый вход через Telegram</h3>
+<p>
+Чтобы получить доступ и узнать про актуальный бонус, достаточно написать нам в Telegram.
+</p>
+</div>
+</section>
+
+<footer class="footer">
+Официальный онлайн покер-рум
+</footer>
+
+</div>
+
+<script>
+document.getElementById("telegramBtn").addEventListener("click", function(){
+fbq('track','Contact');
+});
+</script>
+
+</body>
+</html>
